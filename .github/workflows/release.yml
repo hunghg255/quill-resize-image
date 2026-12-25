@@ -39,8 +39,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
 
+      # Authenticates through npm Trusted Publishing (OIDC, needs id-token: write).
+      # The trusted publisher on npmjs.com is tied to this file's name: release.yml
       - name: Publish
-        run: npm publish --access=public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
+        run: npm publish --access=public
