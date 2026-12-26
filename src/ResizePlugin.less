@@ -4,6 +4,14 @@
   border: 1px dashed #fff;
   background-color: rgba(0, 0, 0, 0.5);
   box-sizing: border-box;
+  // Let the editor receive wheel and touch scrolling over the selected image.
+  &.scrollable-image {
+    pointer-events: none;
+    .handler,
+    .toolbar {
+      pointer-events: auto;
+    }
+  }
   .handler {
     position: absolute;
     width: 10px;

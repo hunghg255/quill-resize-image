@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "quill-resize-image": fileURLToPath(new URL("../src/main.ts", import.meta.url)),
+      "quill-resize-image": fileURLToPath(new URL("../src/index.js", import.meta.url)),
     },
   },
   server: {
