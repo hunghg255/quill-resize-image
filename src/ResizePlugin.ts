@@ -138,14 +138,37 @@ class ResizePlugin {
     this.resizer.style.width = `${elRect.width}px`;
     this.resizer.style.height = `${elRect.height}px`;
 
-    // Show the toolbar below the media when there is no room above it
+    // The overlay is a sibling of the scrolling editor, so it isn't clipped with the media.
+    const bounds = this.editor.getBoundingClientRect();
+    const scrolling = this.editor.scrollHeight > this.editor.clientHeight;
+    this.resizer.classList.toggle("scrollable-image", scrolling && el.tagName === "IMG");
+    const insets = [
+      bounds.top - elRect.top,
+      elRect.right - bounds.right,
+      elRect.bottom - bounds.bottom,
+      bounds.left - elRect.left,
+    ];
+    this.resizer.style.clipPath = scrolling ? `inset(${insets.join("px ")}px)` : "";
+    const outside = elRect.bottom <= bounds.top || elRect.top >= bounds.bottom;
+    this.resizer.style.visibility = scrolling && outside ? "hidden" : "";
+
     const toolbar = this.resizer.querySelector(".toolbar") as HTMLElement | null;
-    if (toolbar) {
-      const spaceAbove = elRect.top - Math.max(parentRect.top + parent.clientTop, 0);
-      this.resizer.classList.toggle(
-        "toolbar-bottom",
-        spaceAbove < toolbar.offsetHeight + 10
-      );
+    if (toolbar && this.options.showToolbar !== false) {
+      toolbar.style.maxWidth = scrolling ? `${bounds.width}px` : "";
+      const visibleTop = Math.max(bounds.top, 0);
+      const half = toolbar.offsetWidth / 2;
+      const requiredSpace = toolbar.offsetHeight + 10;
+      const below = elRect.top - visibleTop < requiredSpace;
+      this.resizer.classList.toggle("toolbar-bottom", below);
+
+      // When neither side fits, keep the controls over the visible part of a tall image.
+      const fitsBelow = elRect.bottom + requiredSpace <= bounds.bottom;
+      toolbar.style.top = scrolling && below && !fitsBelow
+        ? `${Math.max(0, visibleTop - elRect.top) + 10}px`
+        : "";
+      const imageCenter = elRect.left + elRect.width / 2;
+      const center = Math.max(bounds.left + half, Math.min(imageCenter, bounds.right - half));
+      toolbar.style.left = scrolling ? `${center - elRect.left - this.resizer.clientLeft}px` : "";
     }
   }
   reposition() {
