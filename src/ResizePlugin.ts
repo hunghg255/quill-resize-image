@@ -291,13 +291,17 @@ class ResizePlugin {
     const maxWidth = this.options.resizeConstraints?.maxWidth;
     const maxHeight = this.options.resizeConstraints?.maxHeight;
 
+    const { width: startWidth, height: startHeight } = this.startResizePosition;
+    const lockRatio = (this.options.keepAspectRatio || e.altKey) && startWidth > 0 && startHeight > 0;
+    if (lockRatio) {
+      // Apply height limits to the driving width so both dimensions stop together.
+      width = Math.max(width, minHeight * startWidth / startHeight);
+      if (maxHeight !== undefined) width = Math.min(width, maxHeight * startWidth / startHeight);
+    }
+
     width = Math.max(width, minWidth);
     if (maxWidth !== undefined) width = Math.min(width, maxWidth);
-
-    if (this.options.keepAspectRatio || e.altKey) {
-      const { width: startWidth, height: startHeight } = this.startResizePosition;
-      height = startWidth ? (startHeight / startWidth) * width : height;
-    }
+    if (lockRatio) height = width * startHeight / startWidth;
 
     height = Math.max(height, minHeight);
     if (maxHeight !== undefined) height = Math.min(height, maxHeight);
