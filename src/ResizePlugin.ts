@@ -37,6 +37,7 @@ interface ResizePluginOption {
   onChange?: (target: HTMLElement) => void;
 }
 
+// form="" keeps Enter in the width input from submitting a form surrounding Quill.
 const template = `
 <div class="handler handler-nw" data-dir="nw" title="{0}"></div>
 <div class="handler handler-ne" data-dir="ne" title="{0}"></div>
@@ -46,7 +47,7 @@ const template = `
   <div class="group">
     <a class="btn" data-type="width" data-width="100%">100%</a>
     <a class="btn" data-type="width" data-width="50%">50%</a>
-    <span class="input-wrapper"><input data-type="width" maxlength="3" /><span class="suffix">%</span><span class="tooltip">{5}</span></span>
+    <span class="input-wrapper"><input data-type="width" maxlength="3" form="" /><span class="suffix">%</span><span class="tooltip">{5}</span></span>
     <a class="btn" data-type="width" data-width="">{4}</a>
   </div>
   <div class="group">
