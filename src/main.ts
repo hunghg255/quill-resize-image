@@ -208,6 +208,9 @@ class QuillResizeImage {
   }
 
   onPointerDown(e: Event) {
+    // A second touch outside the image must not dismiss an active drag.
+    const drag = this.resizePlugin?.startResizePosition;
+    if (drag && drag.pointerId !== (e as PointerEvent).pointerId) return;
     const target = e.target as HTMLElement;
     if (
       this.resizePlugin &&

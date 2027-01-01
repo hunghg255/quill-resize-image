@@ -4,6 +4,7 @@ interface Size {
     height: number;
 }
 interface Position {
+    pointerId: number;
     left: number;
     top: number;
     width: number;
@@ -51,7 +52,7 @@ declare class ResizePlugin {
     toolbarInputChange(e: Event): void;
     toolbarClick(e: MouseEvent): void;
     startResize(e: PointerEvent): void;
-    endResize(): void;
+    endResize(e?: PointerEvent): void;
     resizing(e: PointerEvent): void;
     destory(): void;
     destroy(): void;
