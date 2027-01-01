@@ -12,6 +12,8 @@ interface Position {
   width: number;
   height: number;
   dir: string;
+  inlineWidth: string;
+  inlineHeight: string;
 }
 class ResizeElement extends HTMLElement {
   public originSize?: Size | null = null;
@@ -258,6 +260,8 @@ class ResizePlugin {
         width: rect.width,
         height: rect.height,
         dir: target.dataset.dir || "se",
+        inlineWidth: this.resizeTarget.style.width,
+        inlineHeight: this.resizeTarget.style.height,
       };
     }
   }
@@ -326,7 +330,13 @@ class ResizePlugin {
     window.removeEventListener("pointermove", this.resizing);
     window.removeEventListener("resize", this.reposition);
     document.removeEventListener("scroll", this.reposition, true);
-    this.startResizePosition = null;
+    // Disabling the editor mid-drag must discard the uncommitted preview.
+    if (this.startResizePosition) {
+      this.resizeTarget.style.width = this.startResizePosition.inlineWidth;
+      this.resizeTarget.style.height = this.startResizePosition.inlineHeight;
+      removeEmptyStyle(this.resizeTarget);
+      this.startResizePosition = null;
+    }
     this.resizer = null;
   }
 

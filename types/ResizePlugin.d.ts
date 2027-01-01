@@ -9,6 +9,8 @@ interface Position {
     width: number;
     height: number;
     dir: string;
+    inlineWidth: string;
+    inlineHeight: string;
 }
 declare class ResizeElement extends HTMLElement {
     originSize?: Size | null;

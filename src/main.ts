@@ -40,6 +40,7 @@ class QuillResizeImage {
   resizeTarget: HTMLElement | null = null;
   resizePlugin: ResizePlugin | null = null;
   trackedIframes: HTMLIFrameElement[] = [];
+  private editabilityObserver: MutationObserver | null = null;
 
   constructor(quill: Quill, options?: QuillResizeImageOptions) {
     this.quill = quill;
@@ -155,9 +156,20 @@ class QuillResizeImage {
         onAlignChange: this.onAlignChange,
       }
     );
+
+    // Quill toggles contenteditable without emitting a text change.
+    this.editabilityObserver = new MutationObserver(() => {
+      if (!this.quill.isEnabled()) this.hideResizer();
+    });
+    this.editabilityObserver.observe(this.quill.root, {
+      attributes: true,
+      attributeFilter: ["contenteditable"],
+    });
   }
 
   hideResizer() {
+    this.editabilityObserver?.disconnect();
+    this.editabilityObserver = null;
     this.resizePlugin?.destory();
     this.resizePlugin = null;
     this.resizeTarget = null;
