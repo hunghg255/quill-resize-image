@@ -36,6 +36,7 @@ declare class QuillResizeImage {
     resizeTarget: HTMLElement | null;
     resizePlugin: ResizePlugin | null;
     trackedIframes: HTMLIFrameElement[];
+    private editabilityObserver;
     constructor(quill: Quill, options?: QuillResizeImageOptions);
     triggerTextChange(): void;
     onSizeChange(target: HTMLElement, size: {
