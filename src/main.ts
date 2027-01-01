@@ -46,7 +46,7 @@ class QuillResizeImage {
     this.options = options || {};
 
     this.onClick = this.onClick.bind(this);
-    this.onTextChange = this.onTextChange.bind(this);
+    this.onEditorChange = this.onEditorChange.bind(this);
     this.onPointerDown = this.onPointerDown.bind(this);
     this.onSizeChange = this.onSizeChange.bind(this);
     this.onAlignChange = this.onAlignChange.bind(this);
@@ -62,7 +62,7 @@ class QuillResizeImage {
     }
 
     quill.root.addEventListener("click", this.onClick);
-    quill.on("text-change", this.onTextChange);
+    quill.on("editor-change", this.onEditorChange);
     document.addEventListener("pointerdown", this.onPointerDown, {
       capture: true,
     });
@@ -178,6 +178,11 @@ class QuillResizeImage {
     }
   }
 
+  // Quill emits editor-change even for silent content updates.
+  private onEditorChange(event: string) {
+    if (event === "text-change") this.onTextChange();
+  }
+
   onTextChange() {
     // The selected media may have been removed or moved by the change
     if (this.resizeTarget) {
@@ -222,7 +227,7 @@ class QuillResizeImage {
   destroy() {
     this.hideResizer();
     this.quill.root.removeEventListener("click", this.onClick);
-    this.quill.off?.("text-change", this.onTextChange);
+    this.quill.off?.("editor-change", this.onEditorChange);
     document.removeEventListener("pointerdown", this.onPointerDown, {
       capture: true,
     });

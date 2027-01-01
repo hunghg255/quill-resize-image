@@ -47,6 +47,7 @@ declare class QuillResizeImage {
     showResizer(target: HTMLElement): void;
     hideResizer(): void;
     onClick(e: Event): void;
+    private onEditorChange;
     onTextChange(): void;
     onPointerDown(e: Event): void;
     destroy(): void;
