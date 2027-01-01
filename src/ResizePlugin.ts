@@ -154,7 +154,7 @@ class ResizePlugin {
 
     const toolbar = this.resizer.querySelector(".toolbar") as HTMLElement | null;
     if (toolbar && this.options.showToolbar !== false) {
-      toolbar.style.maxWidth = scrolling ? `${bounds.width}px` : "";
+      toolbar.style.maxWidth = `${bounds.width}px`;
       const visibleTop = Math.max(bounds.top, 0);
       const half = toolbar.offsetWidth / 2;
       const requiredSpace = toolbar.offsetHeight + 10;
@@ -168,7 +168,7 @@ class ResizePlugin {
         : "";
       const imageCenter = elRect.left + elRect.width / 2;
       const center = Math.max(bounds.left + half, Math.min(imageCenter, bounds.right - half));
-      toolbar.style.left = scrolling ? `${center - elRect.left - this.resizer.clientLeft}px` : "";
+      toolbar.style.left = `${center - elRect.left - this.resizer.clientLeft}px`;
     }
   }
   reposition() {
